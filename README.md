@@ -1,2 +1,86 @@
-# Soil-Irrigation-System
-This project is a smart soil irrigation system developed for the school hospitality unit to help maintain healthy plants efficiently. Built using Arduino Uno and programmed in the Arduino IDE, the system monitors soil moisture levels and automatically controls watering based on real-time conditions.
+🌱 Soil Irrigation System (Arduino)
+📌 Overview
+
+A smart dual-zone soil irrigation system built using an Arduino Uno for the school hospitality unit. The system automatically monitors soil moisture and controls two water pumps to maintain optimal plant health while conserving water.
+
+🎯 Project Purpose
+
+This project was designed to support individuals with mobility-related disabilities by reducing the need for manual watering.
+
+It aims to:
+
+♿ Improve accessibility
+
+⏱ Increase time efficiency
+
+🚫 Reduce human error (over/under watering)
+
+💧 Promote water conservation
+
+The system ensures consistent plant care without requiring constant physical effort.
+
+🛠 Hardware Components
+
+Arduino Uno
+
+2× Soil Moisture Sensors
+
+2× Relay Modules
+
+2× Water Pumps
+
+External Power Supply
+
+Jumper Wires
+
+💻 Software
+
+Arduino IDE
+
+Embedded C/C++
+
+⚙️ How It Works
+1️⃣ Smoothed Sensor Readings
+
+Each sensor reading is averaged over 10 samples to reduce electrical noise and improve accuracy.
+
+2️⃣ Moisture Threshold
+
+A configurable TARGET_LEVEL determines soil condition:
+
+Above threshold → Dry
+
+Below threshold → Wet
+
+3️⃣ Time-Based Stability (Debounce Logic)
+
+The system requires 3 seconds of consistent readings before switching pump state.
+This prevents rapid ON/OFF toggling and false triggers.
+
+4️⃣ Independent Dual Pump Control
+
+Each pump:
+
+Tracks dry and wet counters
+
+Changes state only after confirmed stable readings
+
+Operates independently from the other zone
+
+5️⃣ Safe Relay Logic
+
+Relays are active-LOW and default to OFF at startup for safety.
+
+🔧 Key Features
+
+Dual-zone irrigation
+
+3-second stability confirmation
+
+Averaged sensor readings
+
+Adjustable moisture threshold
+
+Smart state tracking using counters
+
+Real-time Serial Monitor debugging
